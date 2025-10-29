@@ -132,3 +132,40 @@ With exclusion
 
 Note:
 These Spring Boot starter dependencies are a special type of dependency provided by Spring Boot that bundle several related dependencies together for convenience.
+ <groupId>com.tcs</groupId>
+  <artifactId>tcsappV1</artifactId>    
+  <version>0.0.1-SNAPSHOT</version>    *** here 0.0.1  ** refer to critical major minor 
+  <packaging>jar</packaging>
+while create mvn jar package file first go to cmd prompt then locate file then write mvn compile package
+for delete jar package the prompt is mvn clean 
+
+
+The difference between these two Maven configurations lies in the `<version>` tag:
+
+### 🆚 Comparing the Versions
+
+| Element         | First Block                         | Second Block                        |
+|----------------|-------------------------------------|-------------------------------------|
+| `<version>`     | `0.0.1-SNAPSHOT`                    | `0.0.1-RELESE` (likely a typo)      |
+| Meaning         | Development version (not final)     | Intended to be a release version    |
+| Maven behavior  | Treated as a **mutable** version    | Treated as an **immutable** version |
+| Deployment      | Not meant for production            | Meant for production (if spelled correctly) |
+
+### 🛠️ Key Details
+
+- **`SNAPSHOT`**: Indicates this is a work-in-progress version. Maven will always check for updates when resolving dependencies.
+- **`RELESE`**: This seems to be a typo. The correct term is `RELEASE`. Maven doesn’t treat `RELESE` specially—it’s just a string. If you meant to mark it as a final version, it should be:
+  ```xml
+  <version>0.0.1-RELEASE</version>
+  ```
+
+### ✅ Best Practice
+
+Use:
+- `0.0.1-SNAPSHOT` during development
+- `0.0.1` or `0.0.1-RELEASE` when you're ready to publish a stable version
+
+
+
+
+
